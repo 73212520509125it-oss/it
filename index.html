@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What's in My Fridge?</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f0f8f4;
+    color: #263b30;
+}
+
+header {
+    background: linear-gradient(135deg, #159957, #155799);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 16px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+input {
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    width: 100%;
+}
+
+button {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #159957;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #107444;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+.food-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+}
+
+.food-card {
+    background: white;
+    padding: 25px 15px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.food-card .emoji {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.food-card h3 {
+    margin-bottom: 8px;
+}
+
+.food-card p {
+    color: #777;
+    margin-bottom: 12px;
+}
+
+.delete-btn {
+    background: #e74c3c;
+    padding: 8px 15px;
+}
+
+.recipe {
+    margin-top: 35px;
+    background: #e1f5e9;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🥗 What's in My Fridge?</h1>
+    <p>Discover your ingredients and make delicious food!</p>
+</header>
+
+<div class="container">
+
+    <h2>🧊 My Fridge Items</h2>
+
+    <div class="search-box">
+        <input type="text" id="search"
+        placeholder="Search food items..."
+        oninput="displayItems()">
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="foodName"
+        placeholder="Enter food name">
+
+        <button onclick="addFood()">Add Item</button>
+    </div>
+
+    <div class="food-list" id="foodList"></div>
+
+    <div class="recipe">
+        <h2>🍳 Recipe Ideas</h2>
+        <p>🥚 Egg Omelette</p>
+        <p>🥪 Vegetable Sandwich</p>
+        <p>🍅 Tomato Salad</p>
+        <p>🥛 Milkshake</p>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 What's in My Fridge? | Made with ❤️</p>
+</footer>
+
+<script>
+
+let foods = [
+    {name:"Milk", emoji:"🥛", quantity:"1 Bottle"},
+    {name:"Egg", emoji:"🥚", quantity:"6 Pieces"},
+    {name:"Tomato", emoji:"🍅", quantity:"4 Pieces"},
+    {name:"Carrot", emoji:"🥕", quantity:"3 Pieces"},
+    {name:"Apple", emoji:"🍎", quantity:"5 Pieces"},
+    {name:"Cheese", emoji:"🧀", quantity:"1 Pack"},
+    {name:"Broccoli", emoji:"🥦", quantity:"2 Pieces"},
+    {name:"Fish", emoji:"🐟", quantity:"1 Pack"}
+];
+
+function displayItems() {
+
+    let list = document.getElementById("foodList");
+    let search = document.getElementById("search").value.toLowerCase();
+
+    list.innerHTML = "";
+
+    let filtered = foods.filter(food =>
+        food.name.toLowerCase().includes(search)
+    );
+
+    filtered.forEach((food) => {
+
+        let card = document.createElement("div");
+        card.className = "food-card";
+
+        let emoji = document.createElement("div");
+        emoji.className = "emoji";
+        emoji.textContent = food.emoji;
+
+        let name = document.createElement("h3");
+        name.textContent = food.name;
+
+        let quantity = document.createElement("p");
+        quantity.textContent = food.quantity;
+
+        let del = document.createElement("button");
+        del.className = "delete-btn";
+        del.textContent = "Delete";
+
+        del.onclick = function() {
+            foods = foods.filter(item => item !== food);
+            displayItems();
+        };
+
+        card.append(emoji, name, quantity, del);
+        list.appendChild(card);
+    });
+
+    if (filtered.length === 0) {
+        list.textContent = "No food items found!";
+    }
+}
+
+function addFood() {
+
+    let input = document.getElementById("foodName");
+    let name = input.value.trim();
+
+    if (name === "") {
+        alert("Please enter a food item!");
+        return;
+    }
+
+    foods.push({
+        name: name,
+        emoji: "🍽️",
+        quantity: "1 Item"
+    });
+
+    input.value = "";
+    displayItems();
+}
+
+displayItems();
+
+</script>
+
+</body>
+</html>
